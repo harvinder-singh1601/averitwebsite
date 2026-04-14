@@ -1,0 +1,111 @@
+﻿
+> app@0.1.0 lint
+> eslint
+
+
+C:\Project_Averit\app\layout.js
+  32:9  warning  Custom fonts not added in `pages/_document.js` will only load for a single page. This is discouraged. See: https://nextjs.org/docs/messages/no-page-custom-font  @next/next/no-page-custom-font
+
+C:\Project_Averit\components\Ecosystem.js
+  130:9  warning  Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+
+C:\Project_Averit\components\Footer.js
+  61:13  error  Do not use an `<a>` element to navigate to `/`. Use `<Link />` from `next/link` instead. See: https://nextjs.org/docs/messages/no-html-link-for-pages  @next/next/no-html-link-for-pages
+
+C:\Project_Averit\components\Header.js
+  35:5  error  Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+  33 |   // Close mobile menu on route change
+  34 |   useEffect(() => {
+> 35 |     setIsMobileOpen(false);
+     |     ^^^^^^^^^^^^^^^ Avoid calling setState() directly within an effect
+  36 |   }, [pathname]);
+  37 |
+  38 |   const navLinks = [  react-hooks/set-state-in-effect
+
+C:\Project_Averit\components\Industries.js
+  84:16  error  Error: Cannot call impure function during render
+
+`Math.random` is an impure function. Calling an impure function can produce unstable results that update unpredictably when the component happens to re-render. (https://react.dev/reference/rules/components-and-hooks-must-be-pure#components-and-hooks-must-be-idempotent).
+
+  82 |           initial={{ 
+  83 |             opacity: 0, 
+> 84 |             y: Math.random() * 800, 
+     |                ^^^^^^^^^^^^^ Cannot call impure function
+  85 |             x: Math.random() * 1400 
+  86 |           }}
+  87 |           animate={{                                       react-hooks/purity
+  85:16  error  Error: Cannot call impure function during render
+
+`Math.random` is an impure function. Calling an impure function can produce unstable results that update unpredictably when the component happens to re-render. (https://react.dev/reference/rules/components-and-hooks-must-be-pure#components-and-hooks-must-be-idempotent).
+
+  83 |             opacity: 0, 
+  84 |             y: Math.random() * 800, 
+> 85 |             x: Math.random() * 1400 
+     |                ^^^^^^^^^^^^^ Cannot call impure function
+  86 |           }}
+  87 |           animate={{ 
+  88 |             y: [null, Math.random() * -500],               react-hooks/purity
+  88:23  error  Error: Cannot call impure function during render
+
+`Math.random` is an impure function. Calling an impure function can produce unstable results that update unpredictably when the component happens to re-render. (https://react.dev/reference/rules/components-and-hooks-must-be-pure#components-and-hooks-must-be-idempotent).
+
+  86 |           }}
+  87 |           animate={{ 
+> 88 |             y: [null, Math.random() * -500],
+     |                       ^^^^^^^^^^^^^ Cannot call impure function
+  89 |             opacity: [0, 0.4, 0],
+  90 |             scale: [0, 1.5, 0]
+  91 |           }}                             react-hooks/purity
+  93:28  error  Error: Cannot call impure function during render
+
+`Math.random` is an impure function. Calling an impure function can produce unstable results that update unpredictably when the component happens to re-render. (https://react.dev/reference/rules/components-and-hooks-must-be-pure#components-and-hooks-must-be-idempotent).
+
+  91 |           }}
+  92 |           transition={{
+> 93 |             duration: 10 + Math.random() * 20,
+     |                            ^^^^^^^^^^^^^ Cannot call impure function
+  94 |             repeat: Infinity,
+  95 |             ease: "linear",
+  96 |             delay: Math.random() * 10  react-hooks/purity
+  96:20  error  Error: Cannot call impure function during render
+
+`Math.random` is an impure function. Calling an impure function can produce unstable results that update unpredictably when the component happens to re-render. (https://react.dev/reference/rules/components-and-hooks-must-be-pure#components-and-hooks-must-be-idempotent).
+
+  94 |             repeat: Infinity,
+  95 |             ease: "linear",
+> 96 |             delay: Math.random() * 10
+     |                    ^^^^^^^^^^^^^ Cannot call impure function
+  97 |           }}
+  98 |           className="absolute w-1 h-1 bg-gold/30 rounded-full"
+  99 |         />       react-hooks/purity
+
+C:\Project_Averit\components\SmoothScroll.js
+  9:5  error  Error: Calling setState synchronously within an effect can trigger cascading renders
+
+Effects are intended to synchronize state between React and external systems such as manually updating the DOM, state management libraries, or other platform APIs. In general, the body of an effect should do one or both of the following:
+* Update external systems with the latest state from React.
+* Subscribe for updates from some external system, calling setState in a callback function when external state changes.
+
+Calling setState synchronously within an effect body causes cascading renders that can hurt performance, and is not recommended. (https://react.dev/learn/you-might-not-need-an-effect).
+
+   7 |
+   8 |   useEffect(() => {
+>  9 |     setMounted(true);
+     |     ^^^^^^^^^^ Avoid calling setState() directly within an effect
+  10 |   }, []);
+  11 |
+  12 |   if (!mounted) {  react-hooks/set-state-in-effect
+
+C:\Project_Averit\components\UnsafeAI.js
+  42:30  error  `'` can be escaped with `&apos;`, `&lsquo;`, `&#39;`, `&rsquo;`  react/no-unescaped-entities
+
+Γ£û 11 problems (9 errors, 2 warnings)
+
+
